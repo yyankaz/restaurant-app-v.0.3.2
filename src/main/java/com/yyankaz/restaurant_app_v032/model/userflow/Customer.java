@@ -3,12 +3,16 @@ package com.yyankaz.restaurant_app_v032.model.userflow;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.DecimalMin;
+import lombok.Data;
 
 @Entity
+@Data
 public class Customer extends User{
     @Id
     @GeneratedValue
     private Long id;
-    private Double totalSpent = 0.0;
+    @DecimalMin(value = "0.0", inclusive = false, message = "Amount of total spent must be greater than 0")
+    private Double totalSpent = 0.01;
     private CustomerStatus customerStatus;
 }

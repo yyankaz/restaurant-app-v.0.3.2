@@ -3,10 +3,12 @@ package com.yyankaz.restaurant_app_v032.model.userflow;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import lombok.Data;
 
 import java.util.List;
 
 @Entity
+@Data
 public class CustomerStatus {
     @Id
     @GeneratedValue
