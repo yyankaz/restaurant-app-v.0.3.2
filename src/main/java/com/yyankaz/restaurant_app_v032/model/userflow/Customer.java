@@ -5,13 +5,12 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class Customer extends User{
-    @Id
-    @GeneratedValue
-    private Long id;
     @DecimalMin(value = "0.0", inclusive = false, message = "Amount of total spent must be greater than 0")
     private Double totalSpent = 0.01;
     private CustomerStatus customerStatus;

@@ -8,15 +8,14 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.List;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = true)
 public class Admin extends User{
-    @Id
-    @GeneratedValue
-    private Long id;
     @OneToMany
     private List<Dish> createdDishes;
     @OneToMany
